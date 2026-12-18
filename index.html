@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<meta name="description" content="Apna Happy New Year wish banao aur WhatsApp ya link se doston ko bhejo — unke liye fireworks wala wish page khulega.">
+<title>Happy New Year ✨ — A fireworks wish</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ================= WISH PAGE ================= -->
+<main class="stage" id="stage">
+  <p class="eyebrow"><span class="spark">✦</span> <span id="dateLine">31 · 12 · 2027</span> <span class="spark">✦</span></p>
+
+  <h1 class="title">
+    <span class="title-line">Happy</span>
+    <span class="title-line accent">New Year</span>
+  </h1>
+
+  <p class="to-line">To <span id="toName">Doston</span></p>
+
+  <section class="wish-card" id="wishCard">
+    <p class="message" id="message"></p>
+    <p class="from-line" id="fromLine" hidden>— from <span id="fromName"></span></p>
+    <div class="countdown" aria-label="Countdown to the new year">
+      <div class="cd"><b id="cd-d">00</b><span>days</span></div>
+      <div class="cd"><b id="cd-h">00</b><span>hrs</span></div>
+      <div class="cd"><b id="cd-m">00</b><span>min</span></div>
+      <div class="cd"><b id="cd-s">00</b><span>sec</span></div>
+    </div>
+  </section>
+
+  <p class="hint">Screen par click karo — fireworks ✨</p>
+</main>
+
+<button class="sound-btn" id="soundBtn" type="button" aria-label="Toggle sound" title="Sound on / off">🔇</button>
+
+<!-- ================= WISH FORM (composer) ================= -->
+<div class="composer" id="composer">
+  <button class="composer-toggle" id="composerToggle" type="button">
+    <span class="pen">✎</span> Apna wish likho
+  </button>
+
+  <form class="composer-body" id="composerForm" autocomplete="off">
+    <div class="composer-head">
+      <div>
+        <p class="composer-kicker">New Year Wish</p>
+        <h2>Apna wish banao</h2>
+      </div>
+      <button class="close" id="composerClose" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="pills" role="group" aria-label="Kiske liye wish hai">
+      <button class="pill is-active" type="button" data-vibe="friends">Friends</button>
+      <button class="pill" type="button" data-vibe="girlfriend">Girlfriend</button>
+      <button class="pill" type="button" data-vibe="crush">Crush</button>
+      <button class="pill" type="button" data-vibe="custom">Apna</button>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span>Kisaka naam?</span>
+        <input id="nameInput" maxlength="24" placeholder="Uska naam..." autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Aapka naam <i>(optional)</i></span>
+        <input id="fromInput" maxlength="20" placeholder="Aapka naam..." autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Message</span>
+      <textarea id="msgInput" maxlength="160" rows="3" placeholder="Dil se kuch likho..."></textarea>
+    </label>
+
+    <button class="wish-btn" id="wishBtn" type="submit">Wish ready karo <span>✨</span></button>
+  </form>
+</div>
+
+<p class="save-note" id="toast" role="status"></p>
+
+<!-- ================= SHARE MODAL ================= -->
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-backdrop" id="shareBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close modal-close" id="shareClose" type="button" aria-label="Close">✕</button>
+
+    <p class="modal-kicker">Taiyaar hai! 🎉</p>
+    <h2 id="shareTitle">Ab ise doston ko bhejo</h2>
+    <p class="modal-sub">Jo bhi link kholega, uske liye fireworks ke saath wish khulegi.</p>
+
+    <div class="share-preview">
+      <p class="sp-to">To <b id="spTo">Doston</b></p>
+      <p class="sp-msg" id="spMsg"></p>
+    </div>
+
+    <div class="link-row">
+      <input id="shareLink" readonly aria-label="Wish link" spellcheck="false">
+      <button id="copyLink" type="button">Copy</button>
+    </div>
+
+    <div class="share-actions">
+      <a id="shareWa" class="btn btn-wa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.6a8.4 8.4 0 1 1 16.1-3.9z"/></svg>
+        WhatsApp par bhejo
+      </a>
+      <button id="shareNative" class="btn btn-ghost" type="button" hidden>Share…</button>
+    </div>
+
+    <div class="share-foot">
+      <a id="sharePreview" href="#" target="_blank" rel="noopener">Preview dekho ↗</a>
+      <span class="dot">·</span>
+      <button id="shareEdit" type="button" class="linkish">Wish edit karo</button>
+    </div>
+
+    <p class="share-note" id="shareNote" hidden>
+      Abhi link local hai. Doston ke saath share karne ke liye is folder ko GitHub Pages / Netlify / Vercel par host karo — phir yahi link sabke liye khulega.
+    </p>
+  </div>
+</div>
+
+<!-- ================= RECIPIENT GATE ================= -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-inner">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Wish kholo">
+      <div class="env-glow"></div>
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-seal" id="gateSeal">✦</div>
+      </div>
+    </div>
+
+    <p class="gate-kicker">Aapke liye ek wish hai</p>
+    <h2 class="gate-title">Ek pyaari si<br><em>New Year wish</em></h2>
+    <p class="gate-from" id="gateFrom" hidden>— from <span id="gateFromName"></span></p>
+
+    <button class="gate-btn" id="gateBtn" type="button">Wish kholo <span>✨</span></button>
+    <p class="gate-hint">Tap karo aur fireworks dekho</p>
+  </div>
+</div>
+
+<noscript>
+  <p style="position:fixed;inset:0;display:grid;place-items:center;background:#05060f;color:#fff;font-family:sans-serif;z-index:99;padding:2rem;text-align:center">
+    Happy New Year! 🎆 Fireworks dekhne ke liye JavaScript on karo.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>
